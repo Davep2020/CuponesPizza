@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Cupones - Ofertas Especiales</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header/Nav -->
+    <header class="header">
+        <div class="logo-container">
+            <div class="logo-circle">
+                🍕
+            </div>
+            <span class="logo-text">Pizza Hut</span>
+        </div>
+    </header>
+
+    <!-- Pull to refresh indicator -->
+    <div class="refresh-indicator" id="refreshIndicator">
+        <div class="refresh-icon">↻</div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <div class="carousel-container">
+            <!-- Carousel slides will be dynamically inserted here -->
+            <div class="carousel-track" id="carouselTrack"></div>
+        </div>
+    </main>
+
+    <!-- Fixed CTA Button -->
+    <div class="cta-container">
+        <button class="cta-button" id="ctaButton">
+            <div class="cta-shine"></div>
+            <span>OBTENER CUPÓN</span>
+        </button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

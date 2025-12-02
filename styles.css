@@ -1,0 +1,423 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #f9fafb;
+    overflow: hidden;
+    height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+    padding: 1.25rem 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    animation: slideDown 0.5s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.logo-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.logo-circle {
+    background: white;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    transition: transform 0.5s ease;
+}
+
+.logo-circle:hover {
+    transform: rotate(360deg) scale(1.1);
+}
+
+.logo-text {
+    color: white;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* Refresh Indicator */
+.refresh-indicator {
+    position: fixed;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.refresh-indicator.active {
+    opacity: 1;
+}
+
+.refresh-icon {
+    background: white;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: #dc2626;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.refresh-icon.spinning {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Main Content */
+.main-content {
+    height: calc(100vh - 80px - 100px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    position: relative;
+}
+
+.carousel-container {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+}
+
+.carousel-track {
+    display: flex;
+    height: 100%;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.carousel-slide {
+    min-width: 100%;
+    height: 100%;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* Animaciones de entrada para slides */
+.carousel-slide.slide-enter-right {
+    animation: slideInRight 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.carousel-slide.slide-enter-left {
+    animation: slideInLeft 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.slide-image-container {
+    position: relative;
+    height: 55vh;
+    overflow: hidden;
+}
+
+.slide-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.slide-image-container:active .slide-image {
+    transform: scale(0.98);
+}
+
+.slide-image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.3), transparent);
+    pointer-events: none;
+}
+
+.price-badge {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 9999px;
+    box-shadow: 0 10px 25px rgba(220, 38, 38, 0.4);
+    font-weight: 700;
+    font-size: 1.25rem;
+    opacity: 0;
+    transform: scale(0) rotate(-180deg);
+}
+
+/* Animación del precio cada vez que aparece */
+.price-badge.animate {
+    animation: popInPrice 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+@keyframes popInPrice {
+    0% {
+        transform: scale(0) rotate(-180deg);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.1) rotate(10deg);
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+.slide-content {
+    flex: 1;
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.slide-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 0.5rem;
+    opacity: 0;
+}
+
+.slide-title.animate {
+    animation: slideUpFade 0.5s ease-out 0.1s forwards;
+}
+
+.slide-subtitle {
+    font-size: 0.875rem;
+    color: #dc2626;
+    margin-bottom: 1rem;
+    opacity: 0;
+}
+
+.slide-subtitle.animate {
+    animation: slideUpFade 0.5s ease-out 0.2s forwards;
+}
+
+.slide-description {
+    font-size: 0.875rem;
+    color: #374151;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    flex: 1;
+    opacity: 0;
+}
+
+.slide-description.animate {
+    animation: slideUpFade 0.5s ease-out 0.3s forwards;
+}
+
+@keyframes slideUpFade {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.coupon-code-box {
+    background: #f3f4f6;
+    border-radius: 1rem;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    opacity: 0;
+}
+
+.coupon-code-box.animate {
+    animation: slideUpFade 0.5s ease-out 0.4s forwards;
+}
+
+.coupon-code {
+    font-size: 0.75rem;
+    color: #6b7280;
+}
+
+.coupon-code-value {
+    color: #111827;
+    font-weight: 600;
+}
+
+.coupon-valid {
+    font-size: 0.75rem;
+    color: #9ca3af;
+    margin-top: 0.25rem;
+}
+
+/* Dots Indicator */
+.dots-container {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    opacity: 0;
+}
+
+.dots-container.animate {
+    animation: slideUpFade 0.5s ease-out 0.5s forwards;
+}
+
+.dot {
+    height: 8px;
+    border-radius: 9999px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    background: #d1d5db;
+    width: 8px;
+}
+
+.dot.active {
+    background: #dc2626;
+    width: 32px;
+}
+
+.dot:active {
+    transform: scale(0.9);
+}
+
+/* CTA Button */
+.cta-container {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    padding: 1.5rem;
+    z-index: 1000;
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.1);
+    animation: slideUpCTA 0.5s ease-out 0.3s backwards;
+}
+
+@keyframes slideUpCTA {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.cta-button {
+    width: 100%;
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+    color: white;
+    padding: 1.25rem;
+    border: none;
+    border-radius: 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(220, 38, 38, 0.4);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.cta-button:active {
+    transform: scale(0.97);
+    box-shadow: 0 2px 8px rgba(220, 38, 38, 0.4);
+}
+
+.cta-shine {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    animation: shine 2s infinite linear;
+}
+
+@keyframes shine {
+    0% {
+        left: -100%;
+    }
+    100% {
+        left: 100%;
+    }
+}
+
+.cta-button span {
+    position: relative;
+    z-index: 10;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .slide-title {
+        font-size: 1.125rem;
+    }
+    
+    .price-badge {
+        font-size: 1.125rem;
+        padding: 0.625rem 1.25rem;
+    }
+}
